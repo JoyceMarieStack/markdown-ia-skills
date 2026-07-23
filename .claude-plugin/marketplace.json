@@ -1,0 +1,13 @@
+{
+  "name": "markdown-ia-skills",
+  "owner": {
+    "name": "JoyceMarieStack"
+  },
+  "plugins": [
+    {
+      "name": "markdown-ia",
+      "source": ".",
+      "description": "Information-architecture analysis for Markdown documentation corpora: corpus reconnaissance, content modeling, and vocabulary governance."
+    }
+  ]
+}

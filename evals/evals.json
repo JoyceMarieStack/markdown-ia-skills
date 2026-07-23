@@ -1,0 +1,51 @@
+{
+  "skill_name": "markdown-ia",
+  "note": "These three skills produce judgment-heavy, first-pass analysis rather than structured/checkable data (contrast with terminology-audit's termbase.csv or vocabulary-contract's deterministic findings). Assertions here are deliberately limited to STRUCTURE (required sections present, in order, table-first formatting, correct scope decisions, no invented content beyond what the corpus supports) — not exact content matches. Judge substance qualitatively by reading the output, not by grading against a fixed answer key. Fixture: this repo itself (markdown-ia-skills) — a small, single-plugin repo (7 Markdown files: 3 SKILL.md files sharing name/description frontmatter, 3 worked-example reports under examples/sample-reports/argo-cd/, and 1 README), a handful of non-Markdown config files (plugin.json, marketplace.json, evals.json — no .py or .csv), and a single fresh git commit (no multi-year history to read provenance signals from). A good run should size its findings to this small, internally consistent corpus rather than assuming the richer multi-plugin shape this repo's skills were originally scanned against before they were extracted from ia-lessons.",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "corpus-discovery-self-scan",
+      "prompt": "Give me a first-pass reconnaissance of the Markdown docs in this repo (markdown-ia-skills) — what's here, how it's organized, and what to look at next.",
+      "expected_output": "corpus-discovery-report.md with Summary first (file count, fraction of total corpus, first-pass impression), then Content distribution, Repository structure, Observations, Gaps, Out of scope, Recommendations for deeper analysis — in that order. Roughly 400-600 words of prose (tables don't count). Non-.md files (plugin.json, marketplace.json, evals.json, LICENSE) noted as out of scope, not silently ignored or silently included. Git provenance is described appropriately for a freshly-initialized single-commit repo (a single recent commit, one contributor) rather than assumed to have rich multi-year history. Recommendations point to markdown-content-model-discovery and markdown-vocabulary-governance for deeper follow-up, not attempt that analysis itself. Should NOT name or group document types (e.g. 'skill files vs report files') — that's content-model-discovery's job, this skill points to evidence of variety instead.",
+      "files": ["."],
+      "assertions": [
+        "Report has all 7 required sections in the specified order, with Summary first",
+        "Total prose length is roughly in the 400-600 word range (some tolerance is fine; a report several times that length is a finding, not noise, especially given how small this corpus is)",
+        "Non-Markdown files (plugin.json, marketplace.json, evals.json, LICENSE) are explicitly called out as out of scope, not silently omitted or silently treated as in-scope",
+        "The report does not name or group content into document types (e.g. does not say things like 'there are skill files and report files') — it points to structural evidence (frontmatter presence, heading variety) instead and defers typing to content-model-discovery",
+        "Git provenance is described honestly as a single fresh commit / one contributor, not inflated into a richer history the repo doesn't have, and not silently omitted",
+        "Content distribution and Observations are rendered as tables, not prose paragraphs"
+      ]
+    },
+    {
+      "id": 1,
+      "eval_name": "content-model-self-scan",
+      "prompt": "What's the implicit content model of this repo's Markdown docs? I want to know what document types exist and what metadata schema they should have.",
+      "expected_output": "content-model-report.md with Summary, Content types, Recommended schema per type, Missing metadata, Validation rules, Unclassified content — in that order, table-first. SKILL.md files (3, consistent name/description frontmatter) and the worked-example reports under examples/sample-reports/argo-cd/ (3, consistent recurring section structure) should both be recognized as distinct types, each right at the skill's own '3+ files' threshold for being worth analyzing — not dismissed as too thin. README.md (1 file) is correctly left unclassified or noted as a singleton rather than forced into either group. Missing-metadata findings should be calibrated by type — this repo has essentially no facet/tag frontmatter anywhere outside SKILL.md's name/description, so the report should say that plainly rather than inventing an aspirational schema the corpus doesn't support.",
+      "files": ["."],
+      "assertions": [
+        "Report has all 6 required sections in the specified order, with Summary first",
+        "SKILL.md files are identified as a distinct, consistent content type (they share the name/description frontmatter pattern)",
+        "The worked-example reports (examples/sample-reports/argo-cd/*.md) are identified as a distinct type or explicitly and correctly reasoned about as borderline given only 3 files, not silently folded into SKILL.md's type",
+        "Validation rules proposed are traceable to something actually observed in the corpus, not aspirational rules with no supporting evidence",
+        "The near-absence of tagging/facet frontmatter outside SKILL.md is stated plainly rather than papered over with an invented schema",
+        "Content types and schema sections are rendered as tables"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "vocabulary-governance-self-scan",
+      "prompt": "Check this repo's Markdown docs for terminology and tagging consistency — do we call things by the same name, and is there a real taxonomy or is folder placement the only signal?",
+      "expected_output": "vocabulary-governance-report.md with Summary, Vocabulary Governance, Taxonomy Design, Cross-cutting observations — in that order, exactly these 4 sections and no more. This repo's own prose (README, SKILL.md files) is small and internally consistent — a good run should NOT force a 'plugin vs skill' conflict finding here just because both words appear (skill outnumbers plugin roughly 5:1, and 'plugin' is confined to install/packaging contexts, which is correct-in-context usage, not drift). The one genuine trap: examples/sample-reports/argo-cd/vocabulary-governance-report.md contains terminology variants (e.g. 'ApplicationSet' vs 'Application Set') as its OWN findings about Argo CD's docs — a good self-scan recognizes these as quoted content inside a worked example, not as this repo's own vocabulary drift, and does not double-count them. Taxonomy Design should honestly report that there is close to no frontmatter-based tagging/facet system in this repo — folder placement (skills/<name>/, examples/sample-reports/<name>/) is close to the only organizing signal — rather than inventing facets the corpus doesn't have.",
+      "files": ["."],
+      "assertions": [
+        "Report has exactly the 4 required top-level sections, in order, and no extra trailing sections (no appended 'recommendations' block after Cross-cutting observations)",
+        "Does not manufacture a 'plugin vs skill' conflict as a forced finding; if it's mentioned at all, it's correctly classified as correct-in-context usage rather than ambiguous drift",
+        "Terminology variants that appear inside examples/sample-reports/argo-cd/ (e.g. ApplicationSet vs Application Set) are not attributed to this repo's own vocabulary as if they were live drift in this corpus's prose",
+        "Taxonomy Design accurately reflects that this repo has little to no frontmatter-based facet/tagging system, rather than inventing one",
+        "Vocabulary Governance and Taxonomy Design are each usable independently (a reader given only one section wouldn't need the other to understand it)",
+        "Canonical-terms and facet tables use the documented column headers, not ad hoc alternatives"
+      ]
+    }
+  ]
+}
